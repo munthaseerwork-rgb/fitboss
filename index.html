@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8">
+  <title>FitBoss.in</title>
+  <link rel="stylesheet" href="./style.css">
+
+</head>
+<body>
+<!-- partial:index.partial.html -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FitBoss — fitboss.in</title>
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Chart.js for weight chart -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app" id="appRoot">
+    <aside class="sidebar" id="sidebar">
+      <div>
+        <div class="brand">FitBoss</div>
+        <div class="tag">Track your meals, conquer your goals — fitboss.in</div>
+      </div>
+      <div class="side-header">
+        <div><strong>Today:</strong> <span id="todayDate">—</span></div>
+        <div class="muted">User: <span id="hdrUser">—</span></div>
+      </div>
+      <button class="nav-btn active" data-page="dashboard">Dashboard</button>
+      <button class="nav-btn" data-page="userinfo">User Info & Goals</button>
+      <button class="nav-btn" data-page="tracking">Tracking</button>
+      <button class="nav-btn" data-page="history">History</button>
+      <button class="nav-btn" data-page="weight">Weight</button>
+      <button class="nav-btn" data-page="custom">Custom Foods</button>
+      <div class="sidebar-footer">fitboss.in</div>
+    </aside>
+
+    <main class="main">
+      <!-- DASHBOARD -->
+      <section id="dashboard" class="page active">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+          <div>
+            <h1 style="font-size:18px;margin:0">Dashboard</h1>
+            <div class="muted">Overview — today: <span id="todayDate2">—</span></div>
+          </div>
+          <div class="muted">Logged: <span id="hdrUserSmall">—</span></div>
+        </div>
+        <div class="grid">
+          <div class="card">
+            <div class="muted">Calories</div>
+            <div style="font-weight:700;font-size:20px" id="dashCals">0 / 2000</div>
+            <div class="progress"><div id="dashBarCals" class="progress-bar" style="width:0%">0%</div></div>
+          </div>
+          <div class="card">
+            <div class="muted">Protein (g)</div>
+            <div style="font-weight:700;font-size:20px" id="dashProts">0 / 100</div>
+            <div class="progress"><div id="dashBarProt" class="progress-bar" style="width:0%">0%</div></div>
+          </div>
+          <div class="card">
+            <div class="muted">Carbs (g)</div>
+            <div style="font-weight:700;font-size:20px" id="dashCarbs">0 / 250</div>
+            <div class="progress"><div id="dashBarCarb" class="progress-bar" style="width:0%">0%</div></div>
+          </div>
+          <div class="card">
+            <div class="muted">Fat (g)</div>
+            <div style="font-weight:700;font-size:20px" id="dashFats">0 / 70</div>
+            <div class="progress"><div id="dashBarFat" class="progress-bar" style="width:0%">0%</div></div>
+          </div>
+        </div>
+        <div class="card" style="margin-top:14px">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div class="muted">Water</div>
+              <div style="font-weight:700" id="dashWater">0 / 8 glasses</div>
+            </div>
+            <div style="display:flex;gap:8px">
+              <button class="btn-small btn" id="waterPlus">+1</button>
+              <button class="btn-small btn" id="waterMinus">-1</button>
+            </div>
+          </div>
+          <div class="progress" style="margin-top:10px">
+            <div id="dashBarWater" class="progress-bar" style="width:0%">0%</div>
+          </div>
+        </div>
+
+        <!-- Quick Add -->
+        <div class="card" style="margin-top:6px">
+          <h2 style="font-size:16px">Quick Add</h2>
+          <div class="row" style="align-items:center">
+            <div class="col">
+              <input id="quickFood" list="quickFoodList" placeholder="Select food" />
+              <datalist id="quickFoodList"></datalist>
+            </div>
+            <div style="width:120px">
+              <input id="quickGram" type="number" placeholder="Quantity" />
+            </div>
+            <div style="width:140px">
+              <button class="btn" id="quickAddBtn">Add Meal</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- USER INFO -->
+      <section id="userinfo" class="page">
+        <div class="card">
+          <h2>User Info & Goals</h2>
+          <div class="row">
+            <div class="col"><input id="ui_name" placeholder="Full name" /></div>
+            <div class="col"><input id="ui_mobile" placeholder="Mobile (optional)" /></div>
+          </div>
+          <div class="row">
+            <div class="col"><select id="ui_gender"><option value="">Gender</option><option>Male</option><option>Female</option><option>Other</option></select></div>
+            <div class="col"><select id="ui_pref"><option value="">Diet preference</option><option>Veg</option><option>Non-Veg</option></select></div>
+          </div>
+          <div class="row">
+            <div class="col"><input id="ui_weight" type="number" placeholder="Weight (kg)" /></div>
+            <div class="col"><input id="ui_height" type="number" placeholder="Height (cm)" /></div>
+          </div>
+          <div style="margin-top:12px;font-weight:700">Daily Goals</div>
+          <div class="row">
+            <div class="col"><input id="goal_cal" type="number" placeholder="Calories (kcal)" /></div>
+            <div class="col"><input id="goal_prot" type="number" placeholder="Protein (g)" /></div>
+          </div>
+          <div class="row">
+            <div class="col"><input id="goal_car" type="number" placeholder="Carbs (g)" /></div>
+            <div class="col"><input id="goal_fat" type="number" placeholder="Fat (g)" /></div>
+          </div>
+          <div style="margin-top:12px"><input id="goal_water" type="number" placeholder="Water goal (glasses/day)" /></div>
+          <div style="margin-top:12px;display:flex;gap:10px">
+            <button class="btn" id="saveUserBtn">Save</button>
+            <button class="btn" id="resetUserBtn">Reset</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TRACKING -->
+      <section id="tracking" class="page">
+        <div class="card">
+          <h2>Daily Tracking</h2>
+          <div class="row">
+            <div class="col">
+              <select id="trackMealType">
+                <option value="Breakfast">Breakfast</option>
+                <option value="Lunch">Lunch</option>
+                <option value="Dinner">Dinner</option>
+                <option value="Snack">Snack</option>
+              </select>
+            </div>
+            <div class="col">
+              <input id="trackFood" list="trackFoodList" placeholder="Select food" />
+              <datalist id="trackFoodList"></datalist>
+            </div>
+            <div style="width:110px">
+              <input id="trackGrams" type="number" placeholder="Quantity" />
+            </div>
+            <div style="width:140px">
+              <button class="btn" id="addTrackBtn">Add</button>
+            </div>
+          </div>
+          <div style="margin-top:16px"><h3 style="margin-bottom:8px">Meals today</h3><div id="mealsList"></div></div>
+        </div>
+      </section>
+
+      <!-- HISTORY -->
+      <section id="history" class="page">
+        <div class="card"><h2>History</h2>
+          <div style="display:flex;gap:8px;align-items:center">
+            <input id="historyDate" type="date" />
+            <button class="btn" id="showHistoryBtn">Show</button>
+            <button class="btn" id="renderAllHistoryBtn">All days</button>
+          </div>
+          <div id="historyContent" style="margin-top:12px"></div>
+        </div>
+      </section>
+
+      <!-- WEIGHT -->
+      <section id="weight" class="page">
+        <div class="card"><h2>Weight Tracking</h2>
+          <div class="row">
+            <div class="col"><input id="weightInput" type="number" placeholder="Weight (kg)" /></div>
+            <div style="width:150px"><button class="btn" id="logWeightBtn">Log</button></div>
+          </div>
+          <div id="weightHistory" style="margin-top:12px"></div>
+          <div style="margin-top:12px">
+            <div class="muted">Weight chart</div>
+            <canvas id="weightChart" class="chart-wrap"></canvas>
+          </div>
+        </div>
+      </section>
+
+    <!-- CUSTOM FOODS -->
+<section id="custom" class="page">
+  <div class="card"><h2>Custom Foods</h2>
+    <div class="row">
+      <div class="col"><input id="customDish" placeholder="Dish name" /></div>
+      <div class="col" style="display:flex;gap:4px;">
+        <input id="customGram" type="number" placeholder="Calories per unit" />
+        <select id="customUnit">
+          <option value="g">g</option>
+          <option value="ml">ml</option>
+          <option value="pcs">pcs</option>
+          <option value="slice">slice</option>
+        </select>
+      </div>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <div class="col"><input id="customProt" type="number" placeholder="Protein (g)" /></div>
+      <div class="col"><input id="customCarb" type="number" placeholder="Carbs (g)" /></div>
+      <div class="col"><input id="customFat" type="number" placeholder="Fat (g)" /></div>
+    </div>
+    <div style="margin-top:12px"><button class="btn" id="saveCustomBtn">Save</button></div>
+    <div style="margin-top:12px" id="customFoodsList"></div>
+  </div>
+</section>
+
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
+<!-- partial -->
+  <script  src="./script.js"></script>
+
+</body>
+</html>
